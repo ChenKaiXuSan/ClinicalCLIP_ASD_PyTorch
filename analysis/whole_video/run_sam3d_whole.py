@@ -70,7 +70,7 @@ def main() -> None:
     ap.add_argument("--bench-frames", type=int, default=0, help="测速用:每段视频只推理这么多帧,框取自跟踪结果里最大的人")
     args = ap.parse_args()
     sys.path.insert(0, args.code_root)
-    import av
+    import cv2
     import torch
     from SAM3Dbody.sam_3d_body import SAM3DBodyEstimator, load_sam_3d_body
     from SAM3Dbody.tools.build_fov_estimator import FOVEstimator
@@ -101,26 +101,31 @@ def main() -> None:
         ok = np.zeros(N, bool); cam_int, focal = None, np.nan
         t0 = time.time()
         try:
-            with av.open(x["path"]) as c:
-                st = c.streams.video[0]; st.thread_type = "AUTO"
-                last = int(fidx[-1]) if N else -1
-                for i, fr in enumerate(c.decode(st)):
-                    if i > last:
-                        break
-                    j = want.get(i)
-                    if j is None:
-                        continue
-                    rgb = fr.to_ndarray(format="rgb24")
-                    if cam_int is None:
-                        cam_int = torch.as_tensor(np.asarray(fov.get_cam_intrinsics(rgb)), dtype=torch.float32)
-                        focal = float(cam_int[0, 1, 1])
-                    with contextlib.redirect_stdout(io.StringIO()):
-                        outs = est.process_one_image(img=rgb, bboxes=boxes[j][None], cam_int=cam_int)
-                    if outs:
-                        o = outs[0]
-                        for k, (name, _) in FIELDS.items():
-                            res[k][j] = np.asarray(o[name], dtype=np.float32).reshape(res[k][j].shape)
-                        ok[j] = True
+            cap = cv2.VideoCapture(x["path"])      # sam_3d_body 环境没有 PyAV;帧序号与跟踪时一样按解码顺序计数
+            last = int(fidx[-1]) if N else -1
+            i = -1
+            while i < last:
+                if not cap.grab():
+                    break
+                i += 1
+                j = want.get(i)
+                if j is None:
+                    continue
+                okr, bgr = cap.retrieve()
+                if not okr:
+                    continue
+                rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
+                if cam_int is None:
+                    cam_int = torch.as_tensor(np.asarray(fov.get_cam_intrinsics(rgb)), dtype=torch.float32)
+                    focal = float(cam_int[0, 1, 1])
+                with contextlib.redirect_stdout(io.StringIO()):
+                    outs = est.process_one_image(img=rgb, bboxes=boxes[j][None], cam_int=cam_int)
+                if outs:
+                    o = outs[0]
+                    for k, (name, _) in FIELDS.items():
+                        res[k][j] = np.asarray(o[name], dtype=np.float32).reshape(res[k][j].shape)
+                    ok[j] = True
+            cap.release()
             np.savez_compressed(dst, frame_idx=fidx.astype(np.int32), box=boxes, ok=ok, focal=focal, fps=x["fps"], **res)
             dt = time.time() - t0
             print(f"[worker {args.worker}] {x['id']}: 帧 {N}, 成功 {ok.sum()}, 焦距 {focal:.0f}px, {dt:.0f}s, {N / max(dt, 1e-6):.2f} 帧/秒", flush=True)
