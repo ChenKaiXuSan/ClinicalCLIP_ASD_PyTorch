@@ -68,6 +68,8 @@ def main() -> None:
     ap.add_argument("--code-root", default="/work/1/SKIING/chenkaixu/code/Drive_Face_Mesh_PyTorch")
     ap.add_argument("--ckpt-root", default="/work/1/SKIING/chenkaixu/ckpt/sam-3d-body-dinov3")
     ap.add_argument("--bench-frames", type=int, default=0, help="测速用:每段视频只推理这么多帧,框取自跟踪结果里最大的人")
+    ap.add_argument("--exclude-review", action="store_true", help="跳过 subject_summary.json 里标记需复核的视频")
+    ap.add_argument("--ids", default=None, help="只处理这些编号(逗号分隔)")
     args = ap.parse_args()
     sys.path.insert(0, args.code_root)
     import cv2
@@ -80,6 +82,12 @@ def main() -> None:
     items = [x for x in json.load(open(args.manifest)) if x["group"] in args.groups.split(",")]
     src = "tracks" if bench else "subject"
     items = [x for x in items if (out / src / f"{x['id']}.npz").exists()]
+    if args.exclude_review:
+        summ = json.load(open(out / "subject_summary.json"))
+        items = [x for x in items if not summ.get(x["id"], {}).get("review", False)]
+    if args.ids:
+        want_ids = set(args.ids.split(","))
+        items = [x for x in items if x["id"] in want_ids]
     nfr = [len(subject_boxes(out, x["id"], bench)[0]) for x in items]
     mine = balance(items, nfr, args.nworkers)[args.worker]
     if bench:

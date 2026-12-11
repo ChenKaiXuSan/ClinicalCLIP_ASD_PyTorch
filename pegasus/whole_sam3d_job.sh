@@ -11,7 +11,9 @@
 # 长录像受试者的 SAM 3D Body(analysis/whole_video/run_sam3d_whole.py),sam_3d_body 环境。
 # 同一张卡上并行 NPROC 个进程 + CUDA MPS 把 GPU 用满;多节点用数组作业,每个节点负责 1/NNODE 的帧(按帧数均衡)。
 #   测速:  qsub -v BENCH=1,BENCH_SET=2_4_6 pegasus/whole_sam3d_job.sh     每个进程推理 BENCH_FRAMES 帧(框取自跟踪结果)
-#   正式:  qsub -t 0-7 -v NNODE=8,NPROC=4 pegasus/whole_sam3d_job.sh
+#   正式:  qsub -t 0-9 -v NNODE=10,NPROC=6 pegasus/whole_sam3d_job.sh            (每卡 6 进程:11 帧/秒,GPU 96%)
+#   患者侧面(跳过需复核的): qsub -t 0-3 -v NNODE=4,NPROC=6,TAG=lat,SEL_GROUPS=patient_lat,EXCLUDE_REVIEW=1 pegasus/whole_sam3d_job.sh
+#   指定视频:  IDS=编号1+编号2(qsub -v 的值不能含逗号或空格,故用 + 分隔)
 cd "${CLINICALCLIP_REPO_ROOT:-/work/1/SKIING/chenkaixu/code/ClinicalCLIP_ASD_PyTorch/.claude/worktrees/vlm}" || exit 1
 mkdir -p logs/pegasus
 module load intelpython/2022.3.1
@@ -52,7 +54,12 @@ if [ -n "${BENCH:-}" ]; then
     for P in $(echo ${BENCH_SET:-2_4_6} | tr "_" " "); do run_group $P "--bench-frames ${BENCH_FRAMES:-300}" bench_p$P; done
     rm -f $OUT/sam3d/*.bench.npz
 else
-    run_group ${NPROC:-4} "" run
+    EXTRA=""
+    [ -n "${SEL_GROUPS:-}" ] && EXTRA="$EXTRA --groups $(echo $SEL_GROUPS | tr + ,)"
+    [ -n "${EXCLUDE_REVIEW:-}" ] && EXTRA="$EXTRA --exclude-review"
+    [ -n "${IDS:-}" ] && EXTRA="$EXTRA --ids $(echo $IDS | tr + ,)"
+    echo "额外参数:$EXTRA"
+    run_group ${NPROC:-4} "$EXTRA" ${TAG:-run}
 fi
 echo quit | nvidia-cuda-mps-control
 echo "[done] $(date '+%F %T')"
