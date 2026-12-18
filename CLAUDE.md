@@ -185,7 +185,7 @@ ASD 的矢状面代偿是静态的。事件检测本身可靠(13657 周期,事�
 ## 论文(`paper/`,三个数据集版本,2026-11-20)
 
 **位置(2026-12-18 整理)**:本仓库位于 `/work/1/HP260146/chenkaixu/Look2Measure_MICCAI/ClinicalCLIP_ASD_PyTorch`(内部研究仓库)。
-稿件已移出 git,放在上一级的 `paper/miccai2027/`,这里的 `paper` 是指向它的链接(已加入 `.gitignore`),
+稿件已移出 git,放在上一级的 `paper/miccai2027_initial/`,这里的 `paper` 是指向它的链接(已加入 `.gitignore`),
 所以 `paper_v2.py` 等脚本的路径不变。稿件的版本靠 `../archive/paper_before_<日期>.tar.gz` 快照,不靠 git 历史;
 2026-12-18 之前的稿件历史仍在本仓库的 git 历史里。项目总览、对外发布仓库 `Look2Measure` 的约定见上一级的 `README.md` 和 `CLAUDE.md`。
 
