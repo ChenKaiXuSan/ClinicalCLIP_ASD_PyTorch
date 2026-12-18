@@ -88,7 +88,7 @@ def valid_run(det, ok: np.ndarray) -> slice:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--proc", default="/work/1/SKIING/chenkaixu/data/koa_pd_nm/proc")
+    ap.add_argument("--proc", default="/work/1/HP260146/chenkaixu/Look2Measure_MICCAI/Look2Measure_data/koa_pd_nm/proc")
     ap.add_argument("--out", default="logs/koa/gait.pkl")
     args = ap.parse_args()
     proc = Path(args.proc)

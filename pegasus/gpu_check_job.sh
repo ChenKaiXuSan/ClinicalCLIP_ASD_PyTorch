@@ -12,7 +12,7 @@
 #   qsub -v CLINICALCLIP_REPO_ROOT=$PWD,MODEL=Qwen/Qwen3-VL-32B-Instruct,DTYPES=bfloat16 pegasus/gpu_check_job.sh
 
 set -uo pipefail
-REPO_ROOT="${CLINICALCLIP_REPO_ROOT:-/work/SKIING/chenkaixu/code/ClinicalCLIP_ASD_PyTorch}"
+REPO_ROOT="${CLINICALCLIP_REPO_ROOT:-/work/1/HP260146/chenkaixu/Look2Measure_MICCAI/ClinicalCLIP_ASD_PyTorch}"
 MODEL="${MODEL:-Qwen/Qwen3-VL-8B-Instruct}"
 DTYPES="${DTYPES:-bfloat16 float32}"
 IMG_SIZE="${IMG_SIZE:-448}"

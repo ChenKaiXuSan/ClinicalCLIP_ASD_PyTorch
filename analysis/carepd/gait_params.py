@@ -157,7 +157,7 @@ def params_from_joints(P: np.ndarray, f: float, detrend: bool = False) -> np.nda
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--root", default="/work/1/SKIING/chenkaixu/data/care_pd")
+    ap.add_argument("--root", default="/work/1/HP260146/chenkaixu/Look2Measure_MICCAI/Look2Measure_data/care_pd")
     ap.add_argument("--bank", default="logs/carepd/bank.pkl")
     ap.add_argument("--out", default="logs/carepd/gait.pkl")
     args = ap.parse_args()

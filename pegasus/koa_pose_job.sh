@@ -12,9 +12,9 @@
 #   STAGE=detect  YOLOv8-pose 找行走者 + 人物居中裁剪(clip 环境)
 #   STAGE=sam3d   SAM-3D-Body 3D 关键点(sam_3d_body 环境)
 #   qsub -t 0-3 -v STAGE=detect,NCHUNK=4 pegasus/koa_pose_job.sh
-cd "${CLINICALCLIP_REPO_ROOT:-/work/1/SKIING/chenkaixu/code/ClinicalCLIP_ASD_PyTorch/.claude/worktrees/vlm}" || exit 1
+cd "${CLINICALCLIP_REPO_ROOT:-/work/1/HP260146/chenkaixu/Look2Measure_MICCAI/ClinicalCLIP_ASD_PyTorch}" || exit 1
 mkdir -p logs/pegasus
-KOA="${KOA:-/work/1/SKIING/chenkaixu/data/koa_pd_nm}"
+KOA="${KOA:-/work/1/HP260146/chenkaixu/Look2Measure_MICCAI/Look2Measure_data/koa_pd_nm}"
 NCHUNK=${NCHUNK:-4}
 K=${PBS_SUBREQNO:-0}
 exec > "logs/pegasus/koa_${STAGE:?需要 STAGE}_${K}.log" 2>&1      # 数组作业:每个子作业写自己的日志

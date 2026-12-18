@@ -81,7 +81,7 @@ def predict(model, vids: list[torch.Tensor], device) -> list[np.ndarray]:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--proc", default="/work/1/SKIING/chenkaixu/data/koa_pd_nm/proc")
+    ap.add_argument("--proc", default="/work/1/HP260146/chenkaixu/Look2Measure_MICCAI/Look2Measure_data/koa_pd_nm/proc")
     ap.add_argument("--gait", default="logs/koa/gait.pkl")
     ap.add_argument("--mode", default="masked", choices=["rgb", "masked", "sil"])
     ap.add_argument("--seed", type=int, default=42)

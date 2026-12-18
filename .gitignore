@@ -137,3 +137,6 @@ pegasus/queue/
 
 # MPI 崩溃留下的 core dump, 单个约 1GB
 core.python.*
+
+# 稿件已移出仓库: paper -> ../paper/miccai2027 (Look2Measure_MICCAI 布局, 2026-12-18)
+/paper

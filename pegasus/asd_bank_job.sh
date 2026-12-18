@@ -13,7 +13,7 @@
 #   STEP=p1  随机森林 / 梯度提升,同一批划分 -> logs/geom_probs/p1_nomiss/nonlinear_repeated_nomiss.json
 #   STEP=llm LLM 提出的测量 -> logs/llm_measure/eval.json
 #   qsub -v STEP=p0 pegasus/asd_bank_job.sh
-cd "${CLINICALCLIP_REPO_ROOT:-/work/1/SKIING/chenkaixu/code/ClinicalCLIP_ASD_PyTorch/.claude/worktrees/vlm}" || exit 1
+cd "${CLINICALCLIP_REPO_ROOT:-/work/1/HP260146/chenkaixu/Look2Measure_MICCAI/ClinicalCLIP_ASD_PyTorch}" || exit 1
 mkdir -p logs/pegasus
 source pegasus/setup_env.sh
 DATA="${CLINICALCLIP_DATA_ROOT:-/work/1/SKIING/chenkaixu/data/asd_dataset}"

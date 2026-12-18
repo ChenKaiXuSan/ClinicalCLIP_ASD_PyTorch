@@ -9,7 +9,7 @@ LLM 自动提出的测量平均 0.54–0.56,给评分要点比不给高。**证�
 
 ## 数据与协议
 
-CARE-PD(NeurIPS 2025 D&B,arXiv 2510.04312,`vida-adl/CARE-PD`,CC BY-NC-ND,仅限非商业研究;本机 `/work/1/SKIING/chenkaixu/data/care_pd`,不入库):
+CARE-PD(NeurIPS 2025 D&B,arXiv 2510.04312,`vida-adl/CARE-PD`,CC BY-NC-ND,仅限非商业研究;本机 `/work/1/HP260146/chenkaixu/Look2Measure_MICCAI/Look2Measure_data/care_pd`,不入库):
 9 个队列的 SMPL 步态网格,4 个带医生评的 UPDRS-gait(0–3,按行走评,同一受试者的不同行走可以不同分):
 PD-GaM 30 人 / 1700 次行走、BMCLab 23 / 781、T-SDU-PD 14 / 381、3DGait 43 / 90。全部是直线行走,时长中位 3–9 秒,
 地面坡度已校正(实测 < 0.2°)。体型参数 beta 全部置零,`smpl_fk.py` 用标准骨架做正向运动学(不需要 SMPL 模型文件)。

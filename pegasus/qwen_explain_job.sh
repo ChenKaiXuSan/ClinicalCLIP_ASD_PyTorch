@@ -10,7 +10,7 @@
 #   qsub -v CLINICALCLIP_REPO_ROOT=$PWD,CKPT=<M0 fold0 ckpt> pegasus/qwen_explain_job.sh
 
 set -uo pipefail
-REPO_ROOT="${CLINICALCLIP_REPO_ROOT:-/work/SKIING/chenkaixu/code/ClinicalCLIP_ASD_PyTorch}"
+REPO_ROOT="${CLINICALCLIP_REPO_ROOT:-/work/1/HP260146/chenkaixu/Look2Measure_MICCAI/ClinicalCLIP_ASD_PyTorch}"
 DATA_ROOT="${CLINICALCLIP_DATA_ROOT:-/work/SKIING/chenkaixu/data/asd_dataset}"
 CKPT="${CKPT:?需要 CKPT=<M0 checkpoint>}"
 FOLD="${FOLD:-0}"

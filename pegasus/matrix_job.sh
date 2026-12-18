@@ -21,7 +21,7 @@
 
 set -uo pipefail
 
-REPO_ROOT="${CLINICALCLIP_REPO_ROOT:-/work/SKIING/chenkaixu/code/ClinicalCLIP_ASD_PyTorch}"
+REPO_ROOT="${CLINICALCLIP_REPO_ROOT:-/work/1/HP260146/chenkaixu/Look2Measure_MICCAI/ClinicalCLIP_ASD_PyTorch}"
 cd "${REPO_ROOT}"
 
 if [[ -z "${MATRIX_RUN:-}" ]]; then

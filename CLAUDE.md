@@ -170,7 +170,7 @@ ASD 的矢状面代偿是静态的。事件检测本身可靠(13657 周期,事�
 ## 外部验证数据集(2026-11,`docs/carepd.md`、`docs/koa.md`)
 
 论文用三个数据集:自有 ASD(67 人)、CARE-PD(公开,帕金森,只有 SMPL 骨架)、KOA-PD-NM(公开,膝骨关节炎 / 帕金森 / 正常,侧面 RGB)。
-数据在 `/work/1/SKIING/chenkaixu/data/{care_pd,koa_pd_nm}`,都不入库(许可仅限非商业研究)。
+数据在 `/work/1/HP260146/chenkaixu/Look2Measure_MICCAI/Look2Measure_data/{care_pd,koa_pd_nm}`,都不入库(许可仅限非商业研究)。
 
 - 测量:`analysis/carepd/gait_params.py` 的 30 个步态周期量,`params_from_joints` 与姿态来源无关(SMPL 正向运动学或 SAM-3D-Body 都走它)。
   先验集合写在代码里且**定下之后不要再改**:CARE-PD 用 `RUBRIC`(UPDRS 3.10 点名的 8 量),KOA 用 `analysis/koa/common.PRIOR`(那 8 量 + 4 个 KOA 量)。
@@ -183,6 +183,11 @@ ASD 的矢状面代偿是静态的。事件检测本身可靠(13657 周期,事�
   不带 `_wfix` 的 3D 骨架结果、`*_wristswap.json` 都是修正前的,不要再引用。ASD 的 5 个先验量不受影响。
 
 ## 论文(`paper/`,三个数据集版本,2026-11-20)
+
+**位置(2026-12-18 整理)**:本仓库位于 `/work/1/HP260146/chenkaixu/Look2Measure_MICCAI/ClinicalCLIP_ASD_PyTorch`(内部研究仓库)。
+稿件已移出 git,放在上一级的 `paper/miccai2027/`,这里的 `paper` 是指向它的链接(已加入 `.gitignore`),
+所以 `paper_v2.py` 等脚本的路径不变。稿件的版本靠 `../archive/paper_before_<日期>.tar.gz` 快照,不靠 git 历史;
+2026-12-18 之前的稿件历史仍在本仓库的 git 历史里。项目总览、对外发布仓库 `Look2Measure` 的约定见上一级的 `README.md` 和 `CLAUDE.md`。
 
 `paper/main.tex` 是 MICCAI 稿(LNCS,正文 8 页):先验定义测量为主线,证据门控降为一节。**正文里的数字全部是宏**,不要手写:
 

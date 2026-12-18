@@ -14,7 +14,7 @@
 #   正式:  qsub -t 0-9 -v NNODE=10,NPROC=6 pegasus/whole_sam3d_job.sh            (每卡 6 进程:11 帧/秒,GPU 96%)
 #   患者侧面(跳过需复核的): qsub -t 0-3 -v NNODE=4,NPROC=6,TAG=lat,SEL_GROUPS=patient_lat,EXCLUDE_REVIEW=1 pegasus/whole_sam3d_job.sh
 #   指定视频:  IDS=编号1+编号2(qsub -v 的值不能含逗号或空格,故用 + 分隔)
-cd "${CLINICALCLIP_REPO_ROOT:-/work/1/SKIING/chenkaixu/code/ClinicalCLIP_ASD_PyTorch/.claude/worktrees/vlm}" || exit 1
+cd "${CLINICALCLIP_REPO_ROOT:-/work/1/HP260146/chenkaixu/Look2Measure_MICCAI/ClinicalCLIP_ASD_PyTorch}" || exit 1
 mkdir -p logs/pegasus
 module load intelpython/2022.3.1
 source "${CONDA_PREFIX}/etc/profile.d/conda.sh"

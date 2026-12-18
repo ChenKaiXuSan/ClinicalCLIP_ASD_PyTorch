@@ -10,7 +10,7 @@
 
 # LLM 把医生关注区域翻译成测量(analysis/llm_measure_propose.py):三个尺寸的 Qwen3-VL 依次生成,纯文本,不读任何患者数据。
 #   qsub -v CLINICALCLIP_REPO_ROOT=$PWD,N=20 pegasus/llm_measure_job.sh
-cd "${CLINICALCLIP_REPO_ROOT:-/work/1/SKIING/chenkaixu/code/ClinicalCLIP_ASD_PyTorch/.claude/worktrees/vlm}" || exit 1
+cd "${CLINICALCLIP_REPO_ROOT:-/work/1/HP260146/chenkaixu/Look2Measure_MICCAI/ClinicalCLIP_ASD_PyTorch}" || exit 1
 mkdir -p logs/pegasus
 source pegasus/setup_env.sh
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1

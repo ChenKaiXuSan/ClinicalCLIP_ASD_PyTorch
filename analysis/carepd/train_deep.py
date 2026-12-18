@@ -34,7 +34,7 @@ from build_bank import FPS  # noqa: E402
 from size_curve import KS, six_folds, subsample  # noqa: E402
 from smpl_fk import PARENTS, body_frame, forward_kinematics  # noqa: E402
 
-ROOT = Path("/work/1/SKIING/chenkaixu/data/care_pd")
+ROOT = Path("/work/1/HP260146/chenkaixu/Look2Measure_MICCAI/Look2Measure_data/care_pd")
 CLIP = 60
 
 

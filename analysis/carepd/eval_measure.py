@@ -29,7 +29,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import f1_score
 from sklearn.preprocessing import StandardScaler
 
-ROOT = Path("/work/1/SKIING/chenkaixu/data/care_pd")
+ROOT = Path("/work/1/HP260146/chenkaixu/Look2Measure_MICCAI/Look2Measure_data/care_pd")
 REPORTED = {"PD-GaM": (0.73, 0.620), "BMCLab": (0.68, 0.559), "T-SDU-PD": (None, 0.417), "3DGait": (None, 0.271)}
 # 先验手工集合:按 MDS-UPDRS 步态条目的评分要点(步幅、步速、抬脚高度、摆臂、姿势)各取一两个量,写在看任何结果之前
 CLASSIC = ["dz|ank_L-ank_R|range", "speed|pelvis|mean", "dz|wr_L-hip_mid|range", "dz|wr_R-hip_mid|range",

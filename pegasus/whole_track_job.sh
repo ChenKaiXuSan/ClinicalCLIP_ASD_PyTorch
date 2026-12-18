@@ -12,7 +12,7 @@
 # 可选 MPS=1 开 CUDA MPS(多进程共享 GPU 时减少上下文切换)。多节点时用数组作业:每个节点负责 1/NNODE 的视频。
 #   测速:  qsub -v BENCH=1 pegasus/whole_track_job.sh           依次试 4 / 8 / 12 进程与 12 进程 + MPS,每组 2 分钟
 #   正式:  qsub -t 0-3 -v NNODE=4,NPROC=12,MPS=1 pegasus/whole_track_job.sh
-cd "${CLINICALCLIP_REPO_ROOT:-/work/1/SKIING/chenkaixu/code/ClinicalCLIP_ASD_PyTorch/.claude/worktrees/vlm}" || exit 1
+cd "${CLINICALCLIP_REPO_ROOT:-/work/1/HP260146/chenkaixu/Look2Measure_MICCAI/ClinicalCLIP_ASD_PyTorch}" || exit 1
 mkdir -p logs/pegasus
 source pegasus/setup_env.sh
 OUT="${OUT:-/work/1/HP260146/chenkaixu/asd_whole_video}"

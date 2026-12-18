@@ -20,7 +20,7 @@
 
 set -uo pipefail
 
-REPO_ROOT="${CLINICALCLIP_REPO_ROOT:-/work/SKIING/chenkaixu/code/ClinicalCLIP_ASD_PyTorch}"
+REPO_ROOT="${CLINICALCLIP_REPO_ROOT:-/work/1/HP260146/chenkaixu/Look2Measure_MICCAI/ClinicalCLIP_ASD_PyTorch}"
 DATA_ROOT="${CLINICALCLIP_DATA_ROOT:-/work/SKIING/chenkaixu/data/asd_dataset}"
 BACKEND="${BACKEND:-siglip2}"
 MODEL="${MODEL:-google/siglip2-so400m-patch16-384}"

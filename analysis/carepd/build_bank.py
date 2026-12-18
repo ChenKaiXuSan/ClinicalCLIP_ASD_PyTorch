@@ -16,7 +16,7 @@ measure_bank_3d.py 相同,便于同一套"先验 -> 测量 -> 逻辑回归"流�
 窗口统计(1 秒不重叠窗口):地标对取 mean / range,关节角取 mean / min / max / range,speed 取 mean;
 一次行走 = 各窗口统计的均值。共 190 × 4 × 2 + 13 × 4 + 1 = 1573 个测量。
 
-    python analysis/carepd/build_bank.py --root /work/1/SKIING/chenkaixu/data/care_pd --out logs/carepd/bank.pkl
+    python analysis/carepd/build_bank.py --root /work/1/HP260146/chenkaixu/Look2Measure_MICCAI/Look2Measure_data/care_pd --out logs/carepd/bank.pkl
 """
 from __future__ import annotations
 
@@ -105,7 +105,7 @@ def walk_features(pose: np.ndarray, trans: np.ndarray, fps: int) -> np.ndarray:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--root", default="/work/1/SKIING/chenkaixu/data/care_pd")
+    ap.add_argument("--root", default="/work/1/HP260146/chenkaixu/Look2Measure_MICCAI/Look2Measure_data/care_pd")
     ap.add_argument("--out", default="logs/carepd/bank.pkl")
     args = ap.parse_args()
     names = feature_names()

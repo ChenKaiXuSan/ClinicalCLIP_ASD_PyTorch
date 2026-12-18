@@ -12,7 +12,7 @@
 #          -v CLINICALCLIP_REPO_ROOT=$PWD,CLINICALCLIP_DATA_ROOT=$DATA,ATTR=$a pegasus/qwen_attr_job.sh; done
 
 set -uo pipefail
-REPO_ROOT="${CLINICALCLIP_REPO_ROOT:-/work/SKIING/chenkaixu/code/ClinicalCLIP_ASD_PyTorch}"
+REPO_ROOT="${CLINICALCLIP_REPO_ROOT:-/work/1/HP260146/chenkaixu/Look2Measure_MICCAI/ClinicalCLIP_ASD_PyTorch}"
 DATA_ROOT="${CLINICALCLIP_DATA_ROOT:-/work/SKIING/chenkaixu/data/asd_dataset}"
 MODEL="${MODEL:-Qwen/Qwen3-VL-8B-Instruct}"
 IMG_SIZE="${IMG_SIZE:-448}"

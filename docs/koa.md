@@ -12,7 +12,7 @@
 
 ## 数据
 
-KOA-PD-NM(Kour, Gupta, Arora 2020;Mendeley Data `44pfnysy89`,CC BY 4.0,README 注明仅限研究;本机 `/work/1/SKIING/chenkaixu/data/koa_pd_nm`,不入库):
+KOA-PD-NM(Kour, Gupta, Arora 2020;Mendeley Data `44pfnysy89`,CC BY 4.0,README 注明仅限研究;本机 `/work/1/HP260146/chenkaixu/Look2Measure_MICCAI/Look2Measure_data/koa_pd_nm`,不入库):
 膝骨关节炎 50 人(早 / 中 / 重 15 / 20 / 15)、帕金森 16 人(轻 / 中 / 重 6 / 7 / 3)、正常 30 人;每人左右各走一次,侧面,1920×1080,
 相机固定在 8 米处,身上贴 6 个红色标记点,人脸已打码。191 个文件里 `015_NM_02.MOV` 在原始压缩包里就是 0 字节,可用 190 段、96 人。
 受试者编号在每个严重程度组内各自从 001 起,受试者 = `<编号>_<疾病>[_<严重程度>]`;年龄、性别、身高抄在 `analysis/koa/demographics.tsv`。
@@ -31,7 +31,7 @@ KOA-PD-NM(Kour, Gupta, Arora 2020;Mendeley Data `44pfnysy89`,CC BY 4.0,README �
 ## 流程
 
 ```bash
-KOA=/work/1/SKIING/chenkaixu/data/koa_pd_nm
+KOA=/work/1/HP260146/chenkaixu/Look2Measure_MICCAI/Look2Measure_data/koa_pd_nm
 qsub -t 0-3 -v STAGE=detect,NCHUNK=4 pegasus/koa_pose_job.sh    # YOLOv8-seg:行走者、25 fps、人物居中 224 裁剪 + 掩码
 qsub -t 0-7 -v STAGE=sam3d,NCHUNK=8  pegasus/koa_pose_job.sh    # SAM-3D-Body(sam_3d_body 环境),固定焦距,约 40 分钟
 python analysis/koa/build_measures.py                            # 30 个步态周期量(与 CARE-PD 同一份代码)-> logs/koa/gait.pkl

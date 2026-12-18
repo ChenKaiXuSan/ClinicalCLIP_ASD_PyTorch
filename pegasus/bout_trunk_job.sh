@@ -11,7 +11,7 @@
 # 设计 B 第一步:在侧视长录像上跑 YOLOv8-pose,逐次经过量躯干角(analysis/bout_trunk.py)。
 # 数组作业:清单 logs/bout_trunk/list.tsv 按 NCHUNK 份切,每个子作业跑一份。
 #   qsub -t 0-3 -v NCHUNK=4 pegasus/bout_trunk_job.sh
-cd "${CLINICALCLIP_REPO_ROOT:-/work/1/SKIING/chenkaixu/code/ClinicalCLIP_ASD_PyTorch/.claude/worktrees/vlm}" || exit 1
+cd "${CLINICALCLIP_REPO_ROOT:-/work/1/HP260146/chenkaixu/Look2Measure_MICCAI/ClinicalCLIP_ASD_PyTorch}" || exit 1
 source pegasus/setup_env.sh
 LIST=logs/bout_trunk/list.tsv
 NCHUNK=${NCHUNK:-4}

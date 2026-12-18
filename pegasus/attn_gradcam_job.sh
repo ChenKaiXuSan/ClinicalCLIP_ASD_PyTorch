@@ -13,7 +13,7 @@
 # 在该折 test 的前 LIMIT 条视频上算对齐度(analysis/eval_attention_alignment.py,与 2026-09 的口径相同)。
 #   qsub -v SEED=42 pegasus/attn_gradcam_job.sh          默认 TAG=B0_3dcnn_e50, LIMIT=60
 # 结果:logs/attn_align/<TAG>_s<SEED>_f<k>.log;汇总见 analysis/paper_v2.py。
-cd "${CLINICALCLIP_REPO_ROOT:-/work/1/SKIING/chenkaixu/code/ClinicalCLIP_ASD_PyTorch/.claude/worktrees/vlm}" || exit 1
+cd "${CLINICALCLIP_REPO_ROOT:-/work/1/HP260146/chenkaixu/Look2Measure_MICCAI/ClinicalCLIP_ASD_PyTorch}" || exit 1
 mkdir -p logs/pegasus logs/attn_align
 source pegasus/setup_env.sh
 DATA="${CLINICALCLIP_DATA_ROOT:-/work/1/SKIING/chenkaixu/data/asd_dataset}"

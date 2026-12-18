@@ -10,7 +10,7 @@
 
 # CARE-PD 训练样本量曲线的端到端侧(analysis/carepd/train_deep.py),一个队列一个作业:
 #   qsub -v COHORT=PD-GaM pegasus/carepd_deep_job.sh
-cd "${CLINICALCLIP_REPO_ROOT:-/work/1/SKIING/chenkaixu/code/ClinicalCLIP_ASD_PyTorch/.claude/worktrees/vlm}" || exit 1
+cd "${CLINICALCLIP_REPO_ROOT:-/work/1/HP260146/chenkaixu/Look2Measure_MICCAI/ClinicalCLIP_ASD_PyTorch}" || exit 1
 mkdir -p logs/pegasus logs/carepd
 source pegasus/setup_env.sh
 COHORT="${COHORT:?需要 COHORT}"

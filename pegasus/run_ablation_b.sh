@@ -14,7 +14,7 @@ if [[ -n "$PBS_O_WORKDIR" ]]; then
 fi
 
 # === 切换到作业提交目录 ===
-cd /work/SKIING/chenkaixu/code/ClinicalCLIP_ASD_PyTorch
+cd /work/1/HP260146/chenkaixu/Look2Measure_MICCAI/ClinicalCLIP_ASD_PyTorch
 
 mkdir -p logs/pegasus
 
